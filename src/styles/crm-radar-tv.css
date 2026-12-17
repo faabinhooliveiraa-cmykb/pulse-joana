@@ -887,6 +887,12 @@
   justify-content: space-between;
   gap: var(--sp-3);
   flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.p360-stage-row > .btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .p360-stage-picker {
@@ -925,10 +931,13 @@
   gap: var(--sp-1);
   padding: var(--sp-2) var(--sp-6) 0;
   border-bottom: 1px solid var(--linha);
-  overflow-x: auto;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  overflow: visible;
 }
 
 .p360-tab {
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
