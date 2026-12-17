@@ -241,7 +241,7 @@ if (isDirectRun) {
     console.log(`Pulso rodando em http://${host}:${port}`);
     // Avisos de configuração que mais pesam numa instalação de verdade.
     if (isProduction() && !String(process.env.PULSO_TRUST_PROXY || "").trim()) {
-      console.warn("[pulso] Atenção: produção sem PULSO_TRUST_PROXY. Atrás de Traefik/Caddy/Dokploy, defina (ex.: PULSO_TRUST_PROXY=1) para o limite de login, a auditoria e o cookie Secure usarem o IP real.");
+      console.warn("[pulso] ATENÇÃO: produção sem PULSO_TRUST_PROXY. Se o Pulso estiver atrás de proxy (Traefik/Caddy/Nginx/Dokploy/Cloudflare), defina PULSO_TRUST_PROXY=1 (número de proxies na frente). Sem isso, o limite de tentativas de login e a auditoria registram o IP do proxy (todos viram o mesmo usuário) e o cookie Secure pode falhar. Se NÃO houver proxy, deixe sem definir.");
     }
     if (!isProduction() && host !== "127.0.0.1" && host !== "localhost") {
       console.warn("[pulso] Atenção: aberto na rede sem NODE_ENV=production. Para uso real, rode com NODE_ENV=production.");

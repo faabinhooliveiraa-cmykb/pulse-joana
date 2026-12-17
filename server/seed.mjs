@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { getDb, hashPassword, hashSecret, openDatabase } from "./db.mjs";
 import { DEMO_EMAIL, demoPassword } from "./security.mjs";
@@ -134,6 +135,12 @@ export function seedHistoricoFinanceiro(db, now = new Date()) {
     });
   }
   return n;
+}
+
+/** Fora do modo demo, links de confirmacao/triagem do exemplo nao podem ser previsiveis. */
+function tokenSeed(token, demo) {
+  if (demo || !token) return token;
+  return `${token.slice(0, 3)}_${crypto.randomBytes(12).toString("base64url")}`;
 }
 
 export function seedDatabase(db, { force = false, now = new Date(), withDemoUser = true } = {}) {
@@ -1397,8 +1404,8 @@ export function seedDatabase(db, { force = false, now = new Date(), withDemoUser
         paidAt,
         pix.txid,
         pix.payload,
-        a.confirm_token,
-        a.triage_token,
+        tokenSeed(a.confirm_token, withDemoUser),
+        tokenSeed(a.triage_token, withDemoUser),
         triageCompletedAt,
         confirmedAt,
         checkedInAt,
