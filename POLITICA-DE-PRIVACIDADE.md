@@ -4,11 +4,11 @@
 
 Este aviso explica como a clínica que te atende usa os seus dados quando você marca uma consulta, preenche a triagem ou é atendido. A clínica usa o **Pulso**, um sistema de código aberto que roda nos computadores dela. Quem fez o Pulso **não recebe nem vê** os seus dados.
 
-> **Para a clínica:** este é um modelo. Troque os campos entre colchetes, como [nome da clínica] e [contato], pelos seus dados e revise com o seu advogado. A versão que o paciente vê fica em `public/privacidade.html`.
+> **Para a clínica:** preencha os campos que ainda estão entre colchetes (CNPJ, endereço completo e contato) e revise com o seu advogado. A versão que o paciente vê fica em `public/privacidade.html`.
 
 ## 1. Quem cuida dos seus dados
 
-A **clínica onde você agendou** ([nome da clínica], [CNPJ], [endereço]) é a *controladora* dos seus dados, pela LGPD (Lei 13.709/2018). Para falar sobre privacidade: [e-mail ou telefone do encarregado].
+A **clínica onde você agendou** (**Joana Gregorio - Fisioterapeuta**, CNPJ: [CNPJ, a preencher], Cascavel/PR, endereço completo: [a preencher]) é a *controladora* dos seus dados, pela LGPD (Lei 13.709/2018). Para falar sobre privacidade: **Joana Gregorio**, encarregada de dados (CREFITO-8/456174-F), contato: [e-mail ou telefone, a preencher].
 
 ## 2. Que dados a clínica guarda
 
