@@ -79,12 +79,12 @@ const txMethod = (v) => {
 
 const DEFAULT_OPENING_HOURS = {
   0: { enabled: false, start: "08:00", end: "12:00", lunchStart: "", lunchEnd: "" },
-  1: { enabled: true, start: "08:00", end: "19:00", lunchStart: "12:00", lunchEnd: "13:00" },
-  2: { enabled: true, start: "08:00", end: "19:00", lunchStart: "12:00", lunchEnd: "13:00" },
-  3: { enabled: true, start: "08:00", end: "19:00", lunchStart: "12:00", lunchEnd: "13:00" },
-  4: { enabled: true, start: "08:00", end: "19:00", lunchStart: "12:00", lunchEnd: "13:00" },
-  5: { enabled: true, start: "08:00", end: "18:00", lunchStart: "12:00", lunchEnd: "13:00" },
-  6: { enabled: true, start: "08:00", end: "13:00", lunchStart: "", lunchEnd: "" },
+  1: { enabled: true, start: "08:00", end: "20:00", lunchStart: "", lunchEnd: "" },
+  2: { enabled: true, start: "08:00", end: "20:00", lunchStart: "", lunchEnd: "" },
+  3: { enabled: true, start: "08:00", end: "20:00", lunchStart: "", lunchEnd: "" },
+  4: { enabled: true, start: "08:00", end: "20:00", lunchStart: "", lunchEnd: "" },
+  5: { enabled: true, start: "08:00", end: "20:00", lunchStart: "", lunchEnd: "" },
+  6: { enabled: true, start: "08:00", end: "12:00", lunchStart: "", lunchEnd: "" },
 };
 
 function formatMoneyBr(cents) {
@@ -1873,7 +1873,7 @@ export function createGrowthAdminRouter(db) {
       name,
       String(body.category || "Consulta").trim().slice(0, 60) || "Consulta",
       String(body.description || "").trim().slice(0, 400),
-      Math.max(10, Math.min(360, Math.round(Number(body.durationMin || 45)))),
+      Math.max(10, Math.min(360, Math.round(Number(body.durationMin || 50)))),
       Math.max(0, Math.round(Number(body.priceCents || 0))),
       Math.max(0, Math.round(Number(body.depositCents || 0))),
       Math.max(7, Math.min(730, Math.round(Number(body.returnCycleDays || 180)))),
