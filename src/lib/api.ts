@@ -2480,6 +2480,8 @@ export const api = {
         `/api/admin/contracts/${encodeURIComponent(id)}/status`,
         { method: "POST", body: { status } },
       ),
+    darBaixaSessao: (id: string, serviceId?: string) =>
+      request<{ contract: ContractDetail }>(`/api/admin/contracts/${encodeURIComponent(id)}/sessions`, { method: "POST", body: { serviceId } }),
     parcelaPix: (contractId: string, txId: string) =>
       request<{ payload: string; qrDataUrl: string; amountCents: number; whatsappUrl: string; message: string }>(
         `/api/admin/contracts/${encodeURIComponent(contractId)}/parcelas/${encodeURIComponent(txId)}/pix`,

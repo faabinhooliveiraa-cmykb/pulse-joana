@@ -4668,7 +4668,7 @@ export function createAdminRouter(db) {
       const rawItems = Array.isArray(body.items) ? body.items : [];
       const items = rawItems
         .map((it) => ({
-          name: String(it?.name || "").trim().slice(0, 160),
+          name: String(it?.name || it?.title || "").trim().slice(0, 160),
           description: String(it?.description || "").trim().slice(0, 300),
           qty: Math.max(1, Number(it?.qty || 1)),
           unit_cents: Math.max(0, Number(it?.unitCents ?? it?.unit_cents ?? 0)),
@@ -4682,7 +4682,7 @@ export function createAdminRouter(db) {
 
       if (finalCents <= 0) {
         return res.status(400).json({
-          error: "A proposta precisa ter valor final maior que R$ 0,00.",
+          error: "A proposta precisa ter valor final maior que R$ 0,00. Informe o valor unitário (R$) de pelo menos um item do plano.",
           code: "INVALID_AMOUNT",
         });
       }
