@@ -1621,7 +1621,7 @@ export function createAdminRouter(db) {
 
       const durationMin = Math.min(
         480,
-        Math.max(10, Number(body.durationMin || service?.duration_min || (kind === "block" ? 60 : 45))),
+        Math.max(10, Number(body.durationMin || service?.duration_min || (kind === "block" ? 60 : 50))),
       );
       const endsIso = body.endsAt
         ? toSaoPauloIso(body.endsAt)
