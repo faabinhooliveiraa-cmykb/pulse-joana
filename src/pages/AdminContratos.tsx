@@ -703,6 +703,17 @@ const ContractView: React.FC<{
           <div className="ct-progress-bar">
             <span style={{ width: `${Math.min(100, (c.sessions.used / c.sessions.total) * 100)}%` }} />
           </div>
+          {c.status === "ativo" && (
+            <button
+              type="button"
+              className="btn btn-primary"
+              disabled={busy || c.sessions.used >= c.sessions.total}
+              onClick={() => ask("Dar baixa em 1 sessão deste pacote (atendimento realizado agora)?") && run(() => api.gestao.darBaixaSessao(c.id), "Sessão registrada.")}
+            >
+              Dar baixa em 1 sessão
+            </button>
+          )}
+          {c.status === "rascunho" && <small>Ative o contrato para poder dar baixa nas sessões.</small>}
         </div>
       )}
 

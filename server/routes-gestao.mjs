@@ -715,6 +715,35 @@ export function createGestaoRouter(db) {
     }),
   );
 
+  // Dar baixa em uma sessão do pacote: registra um atendimento já realizado.
+  router.post(
+    "/contracts/:id/sessions",
+    handle((req, res) => {
+      const c = getContract(req);
+      if (c.kind !== "paciente" || !c.patient_id) throw fail(400, "Só contrato de paciente tem sessões.", "INVALID_KIND");
+      if (c.status !== "ativo") throw fail(409, "Ative o contrato antes de dar baixa em sessões.", "CONTRACT_NOT_ACTIVE");
+      const items = safeJsonParse(c.items_json, []).filter((i) => i.serviceId);
+      if (!items.length) throw fail(400, "Este contrato não tem serviço cadastrado nos itens. Edite o contrato e escolha o serviço de cada item.", "NO_SERVICE");
+      const wanted = clip(req.body?.serviceId, 80);
+      const item = (wanted && items.find((i) => i.serviceId === wanted)) || items[0];
+      const prof = req.body?.professionalId
+        ? db.prepare("SELECT id FROM professionals WHERE id = ? AND clinic_id = ?").get(String(req.body.professionalId), req.clinic.id)
+        : db.prepare("SELECT id FROM professionals WHERE clinic_id = ? ORDER BY active DESC LIMIT 1").get(req.clinic.id);
+      if (!prof) throw fail(400, "Cadastre um profissional antes de dar baixa em sessões.", "NO_PROFESSIONAL");
+      const svc = db.prepare("SELECT name, duration_min FROM services WHERE id = ? AND clinic_id = ?").get(item.serviceId, req.clinic.id);
+      const dur = Number(svc?.duration_min) || 50;
+      const start = new Date();
+      const end = new Date(start.getTime() + dur * 60000);
+      const now = start.toISOString();
+      db.prepare(`
+        INSERT INTO appointments (id, clinic_id, patient_id, professional_id, service_id, kind, title, starts_at, ends_at, duration_min, status, price_cents, deposit_status, checked_in_at, started_at, finished_at, notes, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, 'consultation', ?, ?, ?, ?, 'completed', 0, 'paid', ?, ?, ?, ?, ?, ?)
+      `).run(makeId("apt"), req.clinic.id, c.patient_id, prof.id, item.serviceId, svc?.name || item.name || "Sessão", now, end.toISOString(), dur, now, now, now, `Baixa de sessão do contrato ${c.number}`, now, now);
+      audit(db, req, "contract.session_done", { meta: { contractId: c.id, serviceId: item.serviceId } });
+      return res.status(201).json({ contract: formatContract(db, getContract(req), { detail: true }) });
+    }),
+  );
+
   router.delete(
     "/contracts/:id",
     handle((req, res) => {
